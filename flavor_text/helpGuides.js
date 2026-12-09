@@ -44,7 +44,7 @@ const helpGuides = {
             '',
             '**Rarity.** Common 10 points, Uncommon 20, Rare 30, Epic 40, Legendary 50. What thy worn gear cost is thy fit, which sways fit duels and encounters.',
             '',
-            '**Selling.** `/sell <item>` lists a piece from thy bag in the next day\'s **Discounts**, at 25% off. If it sells, thou receivest what the buyer paid. If not, half its price comes back to thee and the piece is gone. Name several, separated by commas, to sell up to 15 at once.',
+            '**Selling.** `/sell <item>` lists a piece from thy bag in the next day\'s **Discounts**, at 25% off. If it sells, thou receivest what the buyer paid. If not, half its price comes back to thee and the piece is gone. Name several, separated by commas, to sell up to 15 at once, or say `/sell all` to sell up to 15 pieces from thy bag. Pets and one-of-a-kind pieces are never sold this way.',
             '',
             '**The fence.** `/fence` shows every piece of gear in the realm, by slot and rarity. Once a day, `/fence item` buys any one of them, shop or no shop, for its price and 50 more.',
             '',

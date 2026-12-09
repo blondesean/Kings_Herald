@@ -19,6 +19,9 @@
  * together, or not at all. Gear in the bag is matched before a pet of the
  * same name.
  *
+ * "/sell all" sells every piece of gear in the bag, up to SELL_MAX, leaving
+ * out uniques and pets. Whatever doesn't fit stays for another trip.
+ *
  * Only gear in the bag can be sold, not what you're wearing. You're asked to
  * confirm first. Private, so only you see the reply.
  */
@@ -69,6 +72,15 @@ const splitNames = (typed, known) => {
     }
     return names.filter(Boolean);
 };
+
+/* What "/sell all" names: every piece of gear in the bag that can be sold,
+ * by id, one per copy, in bag order. Uniques and pets are left out, as is
+ * anything no longer in the catalog.
+ */
+const bagForSale = (character) => (character.bag || [])
+    .map((id) => catalog.findEntry(id))
+    .filter((entry) => entry && entry.slot && !entry.unique)
+    .map((entry) => entry.id);
 
 // Every pet the member has, at their side and in the bank.
 const petsOf = (character) => [character.pet, ...(character.pets || [])].filter(Boolean);
@@ -164,14 +176,31 @@ const sell = async function (interaction) {
 
     try {
         const character = await pointsStore.getCharacter(guildId, seller.id);
-        // Pet titles can hold commas too, so full pet names count as known.
-        const known = [...catalog.ALL, ...petsOf(character).map((pet) => ({ name: petFullName(pet) }))];
-        const names = splitNames(typed, known);
-        if (names.length > SELL_MAX) {
-            await interaction.editReply(pick(flavor.sellTooManyLines(SELL_MAX)));
-            return;
+        let names;
+        // Lines told about the whole sale, shown in the confirmation.
+        const notes = [];
+        if (String(typed || '').trim().toLowerCase() === 'all') {
+            // "all" sells the bag's gear, as much as one trip carries.
+            const forSale = bagForSale(character);
+            console.log(`Sell (guild ${guildId}): ${seller.displayName} (${seller.id}) asked to sell all, ${forSale.length} sellable in bag.`);
+            if (!forSale.length) {
+                await interaction.editReply(pick(flavor.sellAllEmptyLines()));
+                return;
+            }
+            names = forSale.slice(0, SELL_MAX);
+            if (forSale.length > SELL_MAX) notes.push(pick(flavor.sellAllLeftLines(forSale.length - SELL_MAX)));
+        } else {
+            // Pet titles can hold commas too, so full pet names count as known.
+            const known = [...catalog.ALL, ...petsOf(character).map((pet) => ({ name: petFullName(pet) }))];
+            names = splitNames(typed, known);
+            if (names.length > SELL_MAX) {
+                await interaction.editReply(pick(flavor.sellTooManyLines(SELL_MAX)));
+                return;
+            }
         }
-        const { sold, pets, refused } = sortSale(names, character);
+        const sorted = sortSale(names, character);
+        const { sold, pets } = sorted;
+        const refused = [...notes, ...sorted.refused];
         if (!sold.length && !pets.length) {
             await interaction.editReply(refused.length ? fitRefused((lines) => lines.join('\n'), refused) : pick(flavor.notInBagLines(typed)));
             return;
@@ -216,7 +245,7 @@ module.exports = {
     options: [
         {
             name: 'item',
-            description: 'Gear in your bag or a pet, as shown in /bank. Separate several with commas',
+            description: 'Gear in your bag or a pet, as shown in /bank. Separate several with commas, or type all',
             type: ApplicationCommandOptionType.String,
             required: true,
             maxLength: 1000,
@@ -225,6 +254,7 @@ module.exports = {
     run: sell,
     splitNames,
     sortSale,
+    bagForSale,
     keptAfterSale,
     SELL_MAX,
 };
