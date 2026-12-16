@@ -32,6 +32,7 @@
  *   petFullName(pet) - "Biscuit, the Destroyer", or "Biscuit" untitled
  *   matchPet(pets, typed) - the pet whose name matches, ignoring case, or null
  */
+const { sameName } = require('./nameKey');
 
 const PET_PRICE = 10;
 // A pet given up with /sell goes on sale in the next shop to open, for this,
@@ -154,9 +155,7 @@ const cleanPetTitle = (typed) => {
 const petFullName = (pet) => (pet.title ? `${pet.name}, ${pet.title}` : pet.name);
 
 const matchPet = (pets = [], typed) => {
-    const wanted = String(typed || '').trim().toLowerCase();
-    if (!wanted) return null;
-    return pets.find((pet) => pet.name.toLowerCase() === wanted) || null;
+    return pets.find((pet) => sameName(pet.name, typed)) || null;
 };
 
 module.exports = {
