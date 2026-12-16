@@ -7,6 +7,8 @@ Regenerate after committing and commit the refreshed file.*
 
 ## 2026-12-15
 
+- Match item and pet names with either apostrophe, or none (`1231581`)
+- Regenerate UPDATELOG.md (`30f9ebe`)
 - Say the next shop, not the next day, in the selling help; fix "thou ownest" (`10a96c6`)
 
 ## 2026-12-09
