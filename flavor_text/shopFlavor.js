@@ -75,7 +75,7 @@ const equippedLines = (name, displaced) => [
 ];
 
 const notInBagLines = (name) => [
-    `Thou hast no **${name}** in thy bag, good noble. Check \`/bank\` for what thou owns.`,
+    `Thou hast no **${name}** in thy bag, good noble. Check \`/bank\` for what thou ownest.`,
 ];
 
 const notGearLines = (name) => [
@@ -188,7 +188,7 @@ const sellTooManyLines = (max) => [
 
 // /sell all with nothing in the bag the merchant will take.
 const sellAllEmptyLines = () => [
-    'Thy bag holds naught the merchant will take, good noble. Check `/bank` for what thou owns.',
+    'Thy bag holds naught the merchant will take, good noble. Check `/bank` for what thou ownest.',
 ];
 
 // /sell all with more in the bag than one trip can carry.

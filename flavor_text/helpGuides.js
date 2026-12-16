@@ -44,7 +44,7 @@ const helpGuides = {
             '',
             '**Rarity.** Common 10 points, Uncommon 20, Rare 30, Epic 40, Legendary 50. What thy worn gear cost is thy fit, which sways fit duels and encounters.',
             '',
-            '**Selling.** `/sell <item>` lists a piece from thy bag in the next day\'s **Discounts**, at 25% off. If it sells, thou receivest what the buyer paid. If not, half its price comes back to thee and the piece is gone. Name several, separated by commas, to sell up to 15 at once, or say `/sell all` to sell up to 15 pieces from thy bag. Pets and one-of-a-kind pieces are never sold this way.',
+            '**Selling.** `/sell <item>` lists a piece from thy bag in the next shop\'s **Discounts**, at 25% off. If it sells, thou receivest what the buyer paid. If not, half its price comes back to thee and the piece is gone. Name several, separated by commas, to sell up to 15 at once, or say `/sell all` to sell up to 15 pieces from thy bag. Pets and one-of-a-kind pieces are never sold this way.',
             '',
             '**The fence.** `/fence` shows every piece of gear in the realm, by slot and rarity. Once a day, `/fence item` buys any one of them, shop or no shop, for its price and 50 more.',
             '',
@@ -98,7 +98,7 @@ const helpGuides = {
             '',
             '**Trading.** Pets are traded like gear, with `/trade`, from thy side or thy bank, and keep whatever they carry.',
             '',
-            '**Giving up a pet.** `/sell <name>` hands a pet to the merchant, who offers it in the next day\'s shop for 1 point, name, title and all. Thou receivest nothing, adopted or not, and the gear it carried comes back to thy bag. Adopt such a pet with `/buy item:<name>`, adding `name:` to rename it.',
+            '**Giving up a pet.** `/sell <name>` hands a pet to the merchant, who offers it in the next shop for 1 point, name, title and all. Thou receivest nothing, adopted or not, and the gear it carried comes back to thy bag. Adopt such a pet with `/buy item:<name>`, adding `name:` to rename it.',
         ].join('\n'),
     },
     achievements: {
