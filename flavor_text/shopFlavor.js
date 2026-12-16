@@ -75,7 +75,7 @@ const equippedLines = (name, displaced) => [
 ];
 
 const notInBagLines = (name) => [
-    `Thou hast no **${name}** in thy bag, good noble. Check \`/bank\` for what thou owns.`,
+    `Thou hast no **${name}** in thy bag, good noble. Check \`/bank\` for what thou ownest.`,
 ];
 
 const notGearLines = (name) => [
@@ -186,6 +186,16 @@ const sellTooManyLines = (max) => [
     `The merchant's cart holds no more than ${max} pieces at a time, good noble. Sell the rest on another trip.`,
 ];
 
+// /sell all with nothing in the bag the merchant will take.
+const sellAllEmptyLines = () => [
+    'Thy bag holds naught the merchant will take, good noble. Check `/bank` for what thou ownest.',
+];
+
+// /sell all with more in the bag than one trip can carry.
+const sellAllLeftLines = (count) => [
+    `The cart is full, so ${count} more ${count === 1 ? 'piece stays' : 'pieces stay'} in thy bag for another trip.`,
+];
+
 // Stands in for refusals that would make the reply too long to post.
 const sellMoreRefusedLines = (count) => [
     `And ${count} more ${count === 1 ? 'name' : 'names'} the merchant cannot take.`,
@@ -226,6 +236,8 @@ module.exports = {
     sellManyPromptLines,
     listedManyLines,
     sellTooManyLines,
+    sellAllEmptyLines,
+    sellAllLeftLines,
     sellMoreRefusedLines,
     sellNotEnoughLines,
     sellEquippedLines,
