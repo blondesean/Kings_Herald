@@ -5,6 +5,18 @@ A chronicle of the Herald's own history: every change to the realm, by date.
 *Generated from git history by `npm run updatelog` — do not edit by hand.
 Regenerate after committing and commit the refreshed file.*
 
+## 2026-12-15
+
+- Say the next shop, not the next day, in the selling help; fix "thou ownest" (`10a96c6`)
+
+## 2026-12-09
+
+- Sell everything in your bag with /sell all (`95a1150`)
+
+## 2026-11-27
+
+- Regenerate UPDATELOG.md (`1d51309`)
+
 ## 2026-11-26
 
 - Add a Christmas morning gift from the Herald as Santa (`28b546d`)
