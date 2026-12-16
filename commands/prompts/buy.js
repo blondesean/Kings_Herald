@@ -31,6 +31,7 @@ const pointsStore = require('../../src/pointsStore');
 const { currentOpenShop, refreshShopPost, easternDay, kindOf, discountsFor, discountPrice, PET_STOCK_KEY } = require('../passive/shop');
 const { petKind, petDescription, petFullName, speciesName, cleanPetName, matchPet, PET_PRICE, PET_NAME_MAX } = require('../../src/pets');
 const { matchEntry, stashFor } = require('../../src/character');
+const { sameName } = require('../../src/nameKey');
 const achievements = require('../../src/achievements');
 const catalog = require('../passive/shopCatalog');
 const flavor = require('../../flavor_text');
@@ -99,8 +100,7 @@ const purchase = async (guildId, day, buyer, entry, kind, character) => {
 // Whether `typed` names the day's pet: "pet", its species, its color and
 // species, or its full description.
 const isPetTyped = (pet, typed) => {
-    const wanted = String(typed || '').trim().toLowerCase();
-    return ['pet', speciesName(pet), petKind(pet), petDescription(pet)].some((name) => name.toLowerCase() === wanted);
+    return ['pet', speciesName(pet), petKind(pet), petDescription(pet)].some((name) => sameName(name, typed));
 };
 
 // Adopts the day's pet: checks the name, takes the one copy, charges the
@@ -146,8 +146,7 @@ const adoptPet = async (interaction, record) => {
 
 // Whether `typed` is a given-up pet's name, or its name with its title.
 const isNamed = (pet, typed) => {
-    const wanted = String(typed || '').trim().toLowerCase();
-    return [pet.name, petFullName(pet)].some((name) => name.toLowerCase() === wanted);
+    return [pet.name, petFullName(pet)].some((name) => sameName(name, typed));
 };
 
 /* Adopts a pet given up with /sell, from `listings`, today's listings of

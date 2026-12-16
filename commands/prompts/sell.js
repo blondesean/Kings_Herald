@@ -29,6 +29,7 @@
 const { ApplicationCommandOptionType } = require('discord.js');
 const pointsStore = require('../../src/pointsStore');
 const { matchEntry } = require('../../src/character');
+const { sameName } = require('../../src/nameKey');
 const { askConfirm } = require('../../src/confirm');
 const { easternDay, discountPrice, unsoldRefund } = require('../passive/shop');
 const { petFullName, petKind, PET_RESALE_PRICE } = require('../../src/pets');
@@ -87,8 +88,7 @@ const petsOf = (character) => [character.pet, ...(character.pets || [])].filter(
 
 // The pet whose name, or name with its title, matches what was typed, or null.
 const matchOwnPet = (pets, typed) => {
-    const wanted = String(typed || '').trim().toLowerCase();
-    return pets.find((pet) => [pet.name, petFullName(pet)].some((name) => name.toLowerCase() === wanted)) || null;
+    return pets.find((pet) => [pet.name, petFullName(pet)].some((name) => sameName(name, typed))) || null;
 };
 
 /* Sorts the names into the gear to sell, [entry, ...] with one entry per

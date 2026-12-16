@@ -20,6 +20,7 @@ const { ApplicationCommandOptionType, ActionRowBuilder, ButtonBuilder, ButtonSty
 const pointsStore = require('../../src/pointsStore');
 const { easternDay } = require('../passive/shop');
 const { matchEntry } = require('../../src/character');
+const { nameKey } = require('../../src/nameKey');
 const { askConfirm } = require('../../src/confirm');
 const achievements = require('../../src/achievements');
 const catalog = require('../passive/shopCatalog');
@@ -157,10 +158,10 @@ const fence = async function (interaction) {
 // Autocomplete for the item: every typed word must appear in the piece's name,
 // short name, slot or rarity, within the slot and rarity filters if set.
 const autocomplete = async function (interaction) {
-    const words = interaction.options.getFocused().toLowerCase().split(/\s+/).filter(Boolean);
+    const words = nameKey(interaction.options.getFocused()).split(' ').filter(Boolean);
     const matches = filtered(interaction.options.getString('slot'), interaction.options.getString('rarity'))
         .filter((e) => {
-            const text = `${e.name} ${e.short || ''} ${e.slot} ${rarityOf(e)}`.toLowerCase();
+            const text = nameKey(`${e.name} ${e.short || ''} ${e.slot} ${rarityOf(e)}`);
             return words.every((w) => text.includes(w));
         })
         .slice(0, 25)

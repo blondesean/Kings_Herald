@@ -29,6 +29,7 @@ const { GEAR_SLOTS, DEFAULT_CLASS, TITLES, CLASSES, RACES, findEntry, rarityFor 
 const { POSES, poseLines } = require('./poses');
 const { petBonus, petDescription, petFullName, isHappy } = require('./pets');
 const { petArtLines } = require('./petArt');
+const { nameKey } = require('./nameKey');
 
 const WIDTH = 32; // width of the /flex box, in characters (kept narrow for phones)
 
@@ -231,14 +232,15 @@ const wearPlan = (character = {}, itemId) => {
     return { field, value: itemId, old: character[field] || null, cosmetics };
 };
 
-// The entry whose name (or id) matches what someone typed, ignoring case and
-// surrounding spaces, or null. Items are matched by full name only, so typing
+// The entry whose name (or id) matches what someone typed, ignoring case,
+// apostrophes and extra spaces (see src/nameKey.js), or null. Items are matched by full name only, so typing
 // "fire" won't guess "Fire Cape".
 const matchEntry = (entries, typed) => {
-    const wanted = String(typed || '').trim().toLowerCase();
+    const wanted = nameKey(typed);
     if (!wanted) return null;
+    const id = String(typed).trim().toLowerCase();
     return entries.find((entry) =>
-        entry.name.toLowerCase() === wanted || (entry.short && entry.short.toLowerCase() === wanted) || entry.id === wanted
+        nameKey(entry.name) === wanted || (entry.short && nameKey(entry.short) === wanted) || entry.id === id
     ) || null;
 };
 
